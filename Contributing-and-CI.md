@@ -16,7 +16,7 @@ python3 scripts/verify-repo.py
 3. **Manifest Integrity**: Valid XML in `manifests/local_manifest.xml` referencing `TitaniumOS` and `hardened_malloc`.
 4. **Kconfig Consistency**: Zero duplicate/contradictory keys in `kernel/configs/titaniumos-amd64-hardening.config`, verifying mandatory `=y` protections (`CONFIG_CFI_CLANG`, `CONFIG_DM_VERITY_VERIFY_ROOTHASH_SIG`, etc.) and mandatory disabled interfaces (`CONFIG_DEVMEM`, `CONFIG_KEXEC`, `CONFIG_IO_URING`, `CONFIG_USERFAULTFD`).
 5. **Script Syntax**: `bash -n` / `sh -n` syntax validation across all shell scripts and wrappers.
-6. **Zero-Google / Offutt Pinning**: Validates `lsb-release.template` against `https://offutt.titaniumos.org/service/update2` and `{717A4105-A3D6-46E2-9E41-717A41050001}` and scans `overlay-amd64-titanium/` to forbid upstream Google Omaha or telemetry endpoints.
+6. **Zero-Google / Offutt Pinning**: Validates `lsb-release.template` against `https://offutt.ca/service/update2` and `{717A4105-A3D6-46E2-9E41-717A41050001}` and scans `overlay-amd64-titanium/` to forbid upstream Google Omaha or telemetry endpoints.
 7. **Firewall Rules**: Verifies `titaniumos-firewall.nft` uses `policy drop` on `input` and blocks guest RFC1918/link-local ranges.
 
 ## GitHub Actions CI (`.github/workflows/ci.yml`)

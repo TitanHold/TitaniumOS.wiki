@@ -41,12 +41,12 @@ Both `make.defaults`, `titaniumos-offutt-config`, and `0002-update-engine-offutt
   CHROMEOS_RELEASE_BOARD=amd64-titanium
   CHROMEOS_RELEASE_NAME=TitaniumOS
   CHROMEOS_RELEASE_TRACK=stable-channel
-  CHROMEOS_AUSERVER=https://offutt.titaniumos.org/service/update2
+  CHROMEOS_AUSERVER=https://offutt.ca/service/update2
   CHROMEOS_DEVSERVER=
   ```
 - **`/etc/update_engine.conf`**:
   ```ini
-  AUSERVER=https://offutt.titaniumos.org/service/update2
+  AUSERVER=https://offutt.ca/service/update2
   DEVSERVER=
   APPID={717A4105-A3D6-46E2-9E41-717A41050001}
   BOARD=amd64-titanium
@@ -55,6 +55,6 @@ Both `make.defaults`, `titaniumos-offutt-config`, and `0002-update-engine-offutt
   PUBLIC_KEY_PATH=/usr/share/update_engine/update-payload-key.pub.pem
   OFFUTT_ED25519_PUBKEY_PATH=/usr/share/update_engine/offutt-ed25519.pub
   ```
-- `update_engine/cros/omaha_request_action.cc` refuses any update URL not prefixed by `https://offutt.titaniumos.org/`, disables P2P LAN sharing (`disable_p2p_ = true`), and strips `machine-id`/hardware serial numbers from Omaha polls.
+- `update_engine/cros/omaha_request_action.cc` refuses any update URL not prefixed by `https://offutt.ca/`, disables P2P LAN sharing (`disable_p2p_ = true`), and strips `machine-id`/hardware serial numbers from Omaha polls.
 
 See the [Offutt Wiki](https://github.com/adpaolucci/Offutt/wiki) for server-side verification details.

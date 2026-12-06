@@ -13,7 +13,7 @@ Before flashing any TitaniumOS disk image or OTA payload, verify its cryptograph
 
 ```bash
 # 1. Fetch signed Offutt catalog and verify its Ed25519 signature & expiration
-curl -fsSLO https://offutt.titaniumos.org/api/v1/catalog.json
+curl -fsSLO https://offutt.ca/api/v1/catalog.json
 offutt-ctl verify-catalog \
   --catalog ./catalog.json \
   --pubkey ./offutt-ed25519.pub

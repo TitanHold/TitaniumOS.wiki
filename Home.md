@@ -8,7 +8,7 @@
 | :--- | :--- |
 | **Portage Board Overlay** | `amd64-titanium` (inherits `amd64-generic`) |
 | **Omaha App ID** | `{717A4105-A3D6-46E2-9E41-717A41050001}` |
-| **Offutt Update Endpoint** | `https://offutt.titaniumos.org/service/update2` |
+| **Offutt Update Endpoint** | `https://offutt.ca/service/update2` |
 | **Release Channels** | `stable` (`stable-channel`), `beta` (`beta-channel`), `alpha` (`alpha-channel`), `canary` (`canary-channel`) |
 | **Version Format** | `YYYY.MM.DD.RR` (e.g., `2026.12.05.0`) |
 | **Device Payload Public Key** | `/usr/share/update_engine/update-payload-key.pub.pem` (RSA-4096 SPKI) |

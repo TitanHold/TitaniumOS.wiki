@@ -10,7 +10,7 @@ TitaniumOS adapts the threat model of **GrapheneOS** to x86_64 (`amd64-generic`)
 | **Kernel Privilege Escalation** | Linux 6.6 `CONFIG_CFI_CLANG=y` (non-permissive), `LOCK_DOWN_KERNEL_FORCE_CONFIDENTIALITY`, `INIT_ON_ALLOC`/`FREE`, `SLAB_FREELIST_HARDENED`, `KFENCE`, disabled `io_uring`/`userfaultfd`/`kexec`/`/dev/mem`. |
 | **Offline Evil-Maid / Disk Tampering** | Owner-enrolled UEFI Secure Boot (`PK`/`KEK`/`db`), `vboot`, mandatory `--enable_rootfs_verification` (`dm-verity` + FEC + signed roothash), TPM2 PCR-bound `cryptohome`. |
 | **DMA Peripheral Attacks** | `CONFIG_INTEL_IOMMU_DEFAULT_ON=y`, `CONFIG_AMD_IOMMU=y`, `iommu=force`, `efi=disable_early_pci_dma`, FireWire kernel drivers blacklisted. |
-| **Compromised Update Server / MitM** | HTTPS-only pinned [Offutt](https://github.com/adpaolucci/Offutt/wiki) endpoint (`offutt.titaniumos.org`), offline Ed25519 catalog with `expires_at` anti-freeze check, RSA-4096 payload signatures verified against read-only `vroot` keys, `min_allowed_version` rollback floor. |
+| **Compromised Update Server / MitM** | HTTPS-only pinned [Offutt](https://github.com/adpaolucci/Offutt/wiki) endpoint (`offutt.ca`), offline Ed25519 catalog with `expires_at` anti-freeze check, RSA-4096 payload signatures verified against read-only `vroot` keys, `min_allowed_version` rollback floor. |
 | **Hostile Networks & Compromised VMs** | Default-drop `nftables` inbound policy, per-connection & scan-time Wi-Fi MAC randomization (`shill` + `randomize-mac.sh`), guest `crosvm`/`vmtap*` blocked from RFC1918/CGNAT/link-local LANs. |
 | **Cloud Identity & Telemetry Tracking** | Offline TPM2 local accounts (`0001-oobe-local-offline-accounts.patch`), masked `crash-reporter`/`rlz`/`feedback`, stripped `machine-id` in Omaha requests. |
 
