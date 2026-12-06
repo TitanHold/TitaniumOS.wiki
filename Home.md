@@ -12,7 +12,7 @@
 | **Release Channels** | `stable` (`stable-channel`), `beta` (`beta-channel`), `alpha` (`alpha-channel`), `canary` (`canary-channel`) |
 | **Version Format** | `YYYY.MM.DD.RR` (e.g., `2026.12.05.0`) |
 | **Device Payload Public Key** | `/usr/share/update_engine/update-payload-key.pub.pem` (RSA-4096 SPKI) |
-| **Device Catalog Public Key** | `/usr/share/update_engine/offutt-ed25519.pub` (Ed25519 SPKI) |
+| **Device Catalog Public Keys** | `/usr/share/update_engine/offutt-ed25519.pub` (Ed25519 SPKI) & `/usr/share/update_engine/offutt-mldsa87.pub` (FIPS 204 ML-DSA-87) |
 | **License** | MIT License (`Copyright (c) 2026 Andrew D. Paolucci`) |
 
 ## Ecosystem Architecture
@@ -20,8 +20,8 @@
 ```mermaid
 flowchart LR
     T["TitaniumOS Repo (overlay-amd64-titanium)"] -->|"Builds verified OS image + CrAU payloads"| B["build-image.sh (dm-verity enforced)"]
-    B -->|"Signed offline via RSA-4096 + Ed25519"| O["Offutt (offutt-ctl & offutt-server)"]
-    O -->|"HTTPS Omaha v3 A/B OTA updates"| D["amd64-titanium Devices"]
+    B -->|"Signed offline via Ed25519 + ML-DSA-87 + RSA-4096"| O["Offutt (offutt-ctl & offutt-server)"]
+    O -->|"TLS 1.3 (X25519MLKEM768) Omaha v3 OTA"| D["amd64-titanium Devices"]
     W["TitaniumOS.org"] -->|"Zero-third-party docs & verification guides"| D
 ```
 
@@ -32,15 +32,16 @@ flowchart LR
 2. **[Threat Model](Threat-Model)** — Protected assets, adversary capabilities, hardware root-of-trust boundaries on `amd64-generic`, and non-goals.
 3. **[GrapheneOS Parity Matrix](GrapheneOS-Parity-Matrix)** — Side-by-side mapping of GrapheneOS protections to concrete TitaniumOS overlays, configs, and patches.
 
-### The Four Hardening Pillars
+### The Four Hardening Pillars & PQC
 4. **[De-Googling & Offline Accounts](De-Googling-and-Offline-Accounts)** — Stripping Gaia OAuth, `metrics_daemon`, `rlz`, and `crash-reporter`, plus Offutt pinning.
-5. **[Kernel & Memory Hardening](Kernel-and-Memory-Hardening)** — Linux 6.6 KSPP/Clang CFI Kconfig, runtime sysctls, modprobe blacklists, and GrapheneOS `hardened_malloc`.
-6. **[Hardened Chromium Browser](Hardened-Chromium-Browser)** — Vanadium-equivalent GN compile flags, managed enterprise policies, JIT-disabled defaults, and renderer flags.
+5. **[Kernel & Memory Hardening](Kernel-and-Memory-Hardening)** — Linux 6.6 KSPP/Clang CFI Kconfig, 256-bit/`SHA-512` crypto hygiene, runtime sysctls, modprobe blacklists, and GrapheneOS `hardened_malloc`.
+6. **[Hardened Chromium Browser](Hardened-Chromium-Browser)** — Vanadium-equivalent GN compile flags, managed enterprise policies (`PostQuantumKeyAgreementEnabled`), JIT-disabled defaults, and renderer flags.
 7. **[Network & VM Isolation](Network-and-VM-Isolation)** — Default-drop `nftables` policy, guest VM RFC1918/link-local egress isolation, `shill` Wi-Fi MAC randomization, and hardened `crosvm`.
-8. **[Dropped ChromiumOS Features](Dropped-ChromiumOS-Features)** — Complete Tier 1 & Tier 2 exclusion catalog (`missive`, `featured`, PDFium V8/XFA, 32-bit compat, USBGuard, NTS `chrony`, `profiles/appliance`) and preserved sandboxing invariants.
+8. **[Post-Quantum Cryptography](Post-Quantum-Cryptography)** — Hybrid **Ed25519 + ML-DSA-87** + **SHA-512** OTA signing, TLS 1.3 `X25519MLKEM768` + ECH, kernel crypto hygiene, and UEFI/vboot hardware boundaries.
+9. **[Dropped ChromiumOS Features](Dropped-ChromiumOS-Features)** — Complete Tier 1 & Tier 2 exclusion catalog (`missive`, `featured`, PDFium V8/XFA, 32-bit compat, USBGuard, NTS `chrony`, `profiles/appliance`) and preserved sandboxing invariants.
 
 ### Operations, Building, & Verification
-9. **[Verified Boot & Key Management](Verified-Boot-and-Key-Management)** — Offline key generation (`PK`, `KEK`, `db`, `vboot`, Offutt RSA-4096 + Ed25519) and UEFI enrollment.
-10. **[Building from Source](Building-from-Source)** — Syncing upstream ChromiumOS with `manifests/local_manifest.xml`, applying `SERIES` patches, and running `build-image.sh`.
-11. **[Installation & Verification](Installation-and-Verification)** — Pre-flash cryptographic verification (`offutt-ctl verify-payload`), USB installation, and post-boot host audits.
-12. **[Contributing & CI](Contributing-and-CI)** — Running `scripts/verify-repo.py`, patch hygiene, and GitHub Actions SHA-256 repository workflows.
+10. **[Verified Boot & Key Management](Verified-Boot-and-Key-Management)** — Offline key generation (`PK`, `KEK`, `db`, `vboot`, Offutt RSA-4096 + Ed25519 + ML-DSA-87) and UEFI enrollment.
+11. **[Building from Source](Building-from-Source)** — Syncing upstream ChromiumOS with `manifests/local_manifest.xml`, applying `SERIES` patches, and running `build-image.sh`.
+12. **[Installation & Verification](Installation-and-Verification)** — Pre-flash cryptographic verification (`offutt-ctl verify-payload --mldsa87-sig ... --expected-sha512 ...`), USB installation, and post-boot host audits.
+13. **[Contributing & CI](Contributing-and-CI)** — Running `scripts/verify-repo.py`, patch hygiene, and GitHub Actions SHA-256 repository workflows.

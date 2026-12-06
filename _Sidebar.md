@@ -12,6 +12,7 @@
 - [Kernel & Memory Hardening](Kernel-and-Memory-Hardening)
 - [Hardened Chromium Browser](Hardened-Chromium-Browser)
 - [Network & VM Isolation](Network-and-VM-Isolation)
+- [Post-Quantum Cryptography](Post-Quantum-Cryptography)
 - [Dropped ChromiumOS Features](Dropped-ChromiumOS-Features)
 
 #### Operations & Builds

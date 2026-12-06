@@ -52,7 +52,9 @@ Both `make.defaults`, `titaniumos-offutt-config`, and `0002-update-engine-offutt
   ALLOW_HTTP_UPDATES=false
   PUBLIC_KEY_PATH=/usr/share/update_engine/update-payload-key.pub.pem
   OFFUTT_ED25519_PUBKEY_PATH=/usr/share/update_engine/offutt-ed25519.pub
+  OFFUTT_MLDSA87_PUBKEY_PATH=/usr/share/update_engine/offutt-mldsa87.pub
+  REQUIRE_PQC_HYBRID_SIG=true
   ```
-- `update_engine/cros/omaha_request_action.cc` refuses any update URL not prefixed by `https://offutt.ca/`, disables P2P LAN sharing (`disable_p2p_ = true`), and strips `machine-id`/hardware serial numbers from Omaha polls.
+- `update_engine/cros/omaha_request_action.cc` refuses any update URL not prefixed by `https://offutt.ca/`, disables P2P LAN sharing (`disable_p2p_ = true`), enforces hybrid PQC signature verification (`require_pqc_hybrid_sig_ = true`), and strips `machine-id`/hardware serial numbers from Omaha polls.
 
 See the [Offutt Wiki](https://github.com/adpaolucci/Offutt/wiki) for server-side verification details.

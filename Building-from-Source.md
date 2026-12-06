@@ -27,7 +27,8 @@ repo sync -j"$(nproc)"
 ```bash
 ./src/overlays/overlay-amd64-titanium-repo/scripts/generate-keys.sh \
   --out-dir ./titaniumos-keys \
-  --bits 4096
+  --bits 4096 \
+  --offutt-ctl /path/to/offutt-ctl
 ```
 
 See [Verified Boot & Key Management](Verified-Boot-and-Key-Management) for details on UEFI, `vboot`, and Offutt keys.
@@ -39,6 +40,7 @@ See [Verified Boot & Key Management](Verified-Boot-and-Key-Management) for detai
 2. `src/platform2`: `0002-update-engine-offutt-pinning.patch`
 3. `src/platform2`: `0003-disable-telemetry-metrics-rlz.patch`
 4. `src/third_party/chromium/src`: `0004-chromium-vanadium-hardening.patch`
+5. `src/platform2`: `0005-degoogle-captive-portal-and-time.patch`
 
 ```bash
 DRY_RUN=true ./src/overlays/overlay-amd64-titanium-repo/scripts/apply-patches.sh "$(pwd)"
@@ -49,10 +51,10 @@ DRY_RUN=true ./src/overlays/overlay-amd64-titanium-repo/scripts/apply-patches.sh
 `scripts/build-image.sh` executes the 6-stage reproducible pipeline:
 1. Links `overlay-amd64-titanium` into `src/overlays/overlay-amd64-titanium`.
 2. Applies `patches/chromiumos/SERIES`.
-3. Installs public Offutt keys (`update-payload-key.pub.pem` and `offutt-ed25519.pub`) into `titaniumos-offutt-config/files/` (installed to `/usr/share/update_engine/` by the ebuild).
+3. Installs public Offutt keys (`update-payload-key.pub.pem`, `offutt-ed25519.pub`, and `offutt-mldsa87.pub`) into `titaniumos-offutt-config/files/` (installed to `/usr/share/update_engine/` by the ebuild).
 4. Runs `setup_board`, `build_packages --nowithdebug`, and `build_image --enable_rootfs_verification --noenable_boot_cache base`.
 5. Produces `titaniumos-<VERSION>-amd64-titanium.bin` and generates the signed `CrAU` payload (`cros_generate_update_payload`).
-6. Optionally publishes the payload directly to an Offutt catalog via `offutt-ctl publish`.
+6. Optionally publishes the payload directly to an Offutt catalog via `offutt-ctl publish` (signing with RSA, Ed25519, and ML-DSA-87).
 
 ```bash
 ./src/overlays/overlay-amd64-titanium-repo/scripts/build-image.sh \

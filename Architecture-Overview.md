@@ -29,7 +29,7 @@ flowchart LR
 ```
 
 - `chromeos-base/titaniumos-hardening`: Installs `/etc/sysctl.d/99-titaniumos-kspp.conf`, `/etc/modprobe.d/titaniumos-blacklist.conf`, `/etc/init/titaniumos-hardening.conf` (Upstart job), `/etc/usbguard/rules.conf`, and `/etc/chrony/chrony.conf` (NTS time sync).
-- `chromeos-base/titaniumos-offutt-config`: Installs `/etc/update_engine.conf`, `/usr/share/titaniumos/lsb-release.template`, and provisions `/usr/share/update_engine/{update-payload-key.pub.pem,offutt-ed25519.pub}` during verified image builds.
+- `chromeos-base/titaniumos-offutt-config`: Installs `/etc/update_engine.conf`, `/usr/share/titaniumos/lsb-release.template`, and provisions `/usr/share/update_engine/{update-payload-key.pub.pem,offutt-ed25519.pub,offutt-mldsa87.pub}` during verified image builds.
 - `chromeos-base/titaniumos-browser-policy`: Installs `/etc/chromium/policies/managed/titaniumos-hardening.json` and `/etc/chrome_dev.conf`.
 - `chromeos-base/titaniumos-net-vm-isolation`: Installs `/etc/nftables/titaniumos-firewall.nft`, `/etc/init/titaniumos-net-hardening.conf`, `/usr/sbin/randomize-mac.sh`, `/etc/titaniumos/vm-hardening.json`, and `/usr/share/policy/crosvm-seccomp-strict.policy` (omitted when building with `profiles/appliance`).
 - `sys-libs/hardened_malloc`: Builds GrapheneOS `hardened_malloc` (`CONFIG_SEAL_METADATA=true`) into `/usr/lib64/libhardened_malloc.so` plus `/usr/bin/with-hardened-malloc`.

@@ -12,21 +12,24 @@ Before flashing any TitaniumOS disk image or OTA payload, verify its cryptograph
 ## 2. Verify Signed Catalog & Payload Offline
 
 ```bash
-# 1. Fetch signed Offutt catalog and verify its Ed25519 signature & expiration
+# 1. Fetch signed Offutt catalog and verify hybrid Ed25519 + ML-DSA-87 signatures & expiration
 curl -fsSLO https://offutt.ca/api/v1/catalog.json
 offutt-ctl verify-catalog \
   --catalog ./catalog.json \
-  --pubkey ./offutt-ed25519.pub
+  --pubkey ./offutt-ed25519.pub \
+  --mldsa87-pubkey ./offutt-mldsa87.pub
 
-# 2. Verify SHA-256, RSA-4096 metadata signature, and Ed25519 payload binding
+# 2. Verify SHA-512, RSA-4096 metadata signature, and hybrid Ed25519 + ML-DSA-87 payload bindings
 offutt-ctl verify-payload \
   --file ./titaniumos-2026.12.05.0-full.bin \
   --rsa-pubkey ./update-payload-key.pub.pem \
   --ed25519-pubkey ./offutt-ed25519.pub \
+  --mldsa87-pubkey ./offutt-mldsa87.pub \
   --metadata-size <METADATA_SIZE_FROM_CATALOG> \
   --metadata-sig <METADATA_SIGNATURE_RSA> \
   --payload-sig <PAYLOAD_SIGNATURE_ED25519> \
-  --expected-sha256 <SHA256_HEX>
+  --mldsa87-sig <PAYLOAD_SIGNATURE_ML_DSA_87> \
+  --expected-sha512 <SHA512_HEX>
 ```
 
 ## 3. Flash Installer Media
@@ -53,6 +56,9 @@ sysctl kernel.kptr_restrict kernel.yama.ptrace_scope kernel.io_uring_disabled ke
 # Confirm nftables guest isolation & default-drop input policy
 sudo nft list table inet titaniumos_fw
 
-# Confirm update_engine is pinned to Offutt
+# Confirm update_engine is pinned to Offutt + PQC ML-DSA-87 key
 cat /etc/update_engine.conf
+
+# Confirm Chromium PQC TLS policy (PostQuantumKeyAgreementEnabled + SSLVersionMin)
+cat /etc/chromium/policies/managed/titaniumos-hardening.json
 ```

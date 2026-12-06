@@ -22,6 +22,7 @@ Pillar 3 models TitaniumOS's Chromium configuration directly after **GrapheneOS 
 | `SitePerProcess` | `true` | Dedicated renderer process per origin across all sites. |
 | `HttpsOnlyMode` | `"force_enabled"` | Upgrades and warns before plaintext HTTP navigation. |
 | `DnsOverHttpsMode` / `DnsOverHttpsTemplates` | `"secure"` / `https://dns.quad9.net/dns-query` | Encrypts browser DNS lookups without falling back to plaintext ISP DNS. |
+| `PostQuantumKeyAgreementEnabled` / `SSLVersionMin` | `true` / `"tls1.2"` | Forces hybrid TLS 1.3 `X25519MLKEM768` post-quantum key exchange and blocks legacy TLS 1.0/1.1 downgrades. |
 | `WebRtcIPHandling` | `"disable_non_proxied_udp"` | Prevents leaking local LAN / VPN interface IPs over WebRTC ICE. |
 | `Disable3DAPIs` | `true` | Disables WebGL / 3D GPU shader exposure in untrusted web content. |
 | `DefaultWebBluetoothGuardSetting`, `WebUsb`, `Serial`, `Hid` | `2` (Block) | Blocks silent hardware device enumeration/access. |
@@ -55,6 +56,7 @@ Installed by `chromeos-base/titaniumos-browser-policy`:
 --enforce-webrtc-ip-permission-check
 --enable-strict-mixed-content-checking
 --enable-strict-powerful-feature-restrictions
+--enable-features=EncryptedClientHello
 --disable-features=AutofillServerCommunication,InterestFeedContentSuggestions,OptimizationHints,MediaRouter,NetworkTimeServiceQuerying,PrivacySandboxSettings4,TopicsAPI,Fledge,BrowsingTopics,AttributionReportingCrossAppWeb,WebGPU,NearbySharing,PhoneHub,SmartLock,FastPair,Assistant,CaptivePortalDetection,PdfXfaForms,CastMediaRouteProvider,DialMediaRouteProvider
 ```
 
