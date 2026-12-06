@@ -1,0 +1,1 @@
+**TitaniumOS** · Board: `amd64-titanium` (`amd64-generic`) · App ID: `{717A4105-A3D6-46E2-9E41-717A41050001}` · Update Endpoint: `https://offutt.titaniumos.org/service/update2` · MIT License &copy; 2026 Andrew D. Paolucci · [titaniumos.org](https://titaniumos.org) · [Offutt Wiki](https://github.com/adpaolucci/Offutt/wiki)

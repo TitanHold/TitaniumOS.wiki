@@ -1,1 +1,45 @@
-Welcome to the TitaniumOS wiki!
+# TitaniumOS Wiki
+
+**TitaniumOS** (`amd64-titanium`) is a security-hardened, de-Googled fork of the **ChromiumOS** project targeting `amd64-generic` x86_64 hardware. Its goal is to serve as the ChromiumOS equivalent of **GrapheneOS** for Android: eliminating ambient Google telemetry and identity dependencies while systematically raising the bar against browser, kernel, physical, and network exploitation.
+
+## Canonical System Identifiers
+
+| Identifier | Canonical Value |
+| :--- | :--- |
+| **Portage Board Overlay** | `amd64-titanium` (inherits `amd64-generic`) |
+| **Omaha App ID** | `{717A4105-A3D6-46E2-9E41-717A41050001}` |
+| **Offutt Update Endpoint** | `https://offutt.titaniumos.org/service/update2` |
+| **Release Channels** | `stable` (`stable-channel`), `beta` (`beta-channel`), `alpha` (`alpha-channel`), `canary` (`canary-channel`) |
+| **Version Format** | `YYYY.MM.DD.RR` (e.g., `2026.12.05.0`) |
+| **Device Payload Public Key** | `/usr/share/update_engine/update-payload-key.pub.pem` (RSA-4096 SPKI) |
+| **Device Catalog Public Key** | `/usr/share/update_engine/offutt-ed25519.pub` (Ed25519 SPKI) |
+| **License** | MIT License (`Copyright (c) 2026 Andrew D. Paolucci`) |
+
+## Ecosystem Architecture
+
+```mermaid
+flowchart LR
+    T["TitaniumOS Repo (overlay-amd64-titanium)"] -->|"Builds verified OS image + CrAU payloads"| B["build-image.sh (dm-verity enforced)"]
+    B -->|"Signed offline via RSA-4096 + Ed25519"| O["Offutt (offutt-ctl & offutt-server)"]
+    O -->|"HTTPS Omaha v3 A/B OTA updates"| D["amd64-titanium Devices"]
+    W["TitaniumOS.org"] -->|"Zero-third-party docs & verification guides"| D
+```
+
+## Wiki Index
+
+### Architecture & Security Model
+1. **[Architecture Overview](Architecture-Overview)** — Verified Boot chain, Portage overlay graph, and dual-allocator design (`hardened_malloc` + PartitionAlloc MiraclePtr).
+2. **[Threat Model](Threat-Model)** — Protected assets, adversary capabilities, hardware root-of-trust boundaries on `amd64-generic`, and non-goals.
+3. **[GrapheneOS Parity Matrix](GrapheneOS-Parity-Matrix)** — Side-by-side mapping of GrapheneOS protections to concrete TitaniumOS overlays, configs, and patches.
+
+### The Four Hardening Pillars
+4. **[De-Googling & Offline Accounts](De-Googling-and-Offline-Accounts)** — Stripping Gaia OAuth, `metrics_daemon`, `rlz`, and `crash-reporter`, plus Offutt pinning.
+5. **[Kernel & Memory Hardening](Kernel-and-Memory-Hardening)** — Linux 6.6 KSPP/Clang CFI Kconfig, runtime sysctls, modprobe blacklists, and GrapheneOS `hardened_malloc`.
+6. **[Hardened Chromium Browser](Hardened-Chromium-Browser)** — Vanadium-equivalent GN compile flags, managed enterprise policies, JIT-disabled defaults, and renderer flags.
+7. **[Network & VM Isolation](Network-and-VM-Isolation)** — Default-drop `nftables` policy, guest VM RFC1918/link-local egress isolation, `shill` Wi-Fi MAC randomization, and hardened `crosvm`.
+
+### Operations, Building, & Verification
+8. **[Verified Boot & Key Management](Verified-Boot-and-Key-Management)** — Offline key generation (`PK`, `KEK`, `db`, `vboot`, Offutt RSA-4096 + Ed25519) and UEFI enrollment.
+9. **[Building from Source](Building-from-Source)** — Syncing upstream ChromiumOS with `manifests/local_manifest.xml`, applying `SERIES` patches, and running `build-image.sh`.
+10. **[Installation & Verification](Installation-and-Verification)** — Pre-flash cryptographic verification (`offutt-ctl verify-payload`), USB installation, and post-boot host audits.
+11. **[Contributing & CI](Contributing-and-CI)** — Running `scripts/verify-repo.py`, patch hygiene, and GitHub Actions SHA-256 repository workflows.
