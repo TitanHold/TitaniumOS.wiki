@@ -45,3 +45,4 @@ flowchart LR
 11. **[Building from Source](Building-from-Source)** — Syncing upstream ChromiumOS with `manifests/local_manifest.xml`, applying `SERIES` patches, and running `build-image.sh`.
 12. **[Installation & Verification](Installation-and-Verification)** — Pre-flash cryptographic verification (`offutt-ctl verify-payload --mldsa87-sig ... --expected-sha512 ...`), USB installation, and post-boot host audits.
 13. **[Contributing & CI](Contributing-and-CI)** — Running `scripts/verify-repo.py`, patch hygiene, and GitHub Actions SHA-256 repository workflows.
+14. **[Updates, Patching, & CVE Monitoring](Updates-Patching-and-CVE-Monitoring)** — GrapheneOS vs. ChromiumOS release mechanics, linear `SERIES` rebasing, staged Offutt channel gates, and automated upstream CVE feeds.

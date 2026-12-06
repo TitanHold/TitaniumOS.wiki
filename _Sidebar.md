@@ -19,6 +19,7 @@
 - [Verified Boot & Key Management](Verified-Boot-and-Key-Management)
 - [Building from Source](Building-from-Source)
 - [Installation & Verification](Installation-and-Verification)
+- [Updates, Patching, & CVE Monitoring](Updates-Patching-and-CVE-Monitoring)
 - [Contributing & CI](Contributing-and-CI)
 
 #### Ecosystem Links
