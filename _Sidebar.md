@@ -12,6 +12,7 @@
 - [Kernel & Memory Hardening](Kernel-and-Memory-Hardening)
 - [Hardened Chromium Browser](Hardened-Chromium-Browser)
 - [Network & VM Isolation](Network-and-VM-Isolation)
+- [Dropped ChromiumOS Features](Dropped-ChromiumOS-Features)
 
 #### Operations & Builds
 - [Verified Boot & Key Management](Verified-Boot-and-Key-Management)

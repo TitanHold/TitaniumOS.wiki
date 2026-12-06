@@ -14,22 +14,20 @@ TitaniumOS patches `src/platform2`:
 - **`login_manager/chrome_setup.cc`**:
   - Passes `--disable-gaia-services`, `--oobe-skip-to-login`, `--login-profile=user`, `--disable-cloud-import`, `--disable-sync`, and `--enable-local-account-creation`.
 
-## 2. Stripping Telemetry, UMA Metrics, Crash Reporting, & RLZ
+## 2. Stripping Telemetry, Probes, & Cloud Daemons
 
 ### Portage Profile Level (`overlay-amd64-titanium/profiles/base/`)
-- **`make.defaults`**: Disables telemetry build flags globally:
-  ```text
-  USE="${USE} -metrics_uploader -rlz -crash_reporting -google_apis -feedback -chromecast -arc"
-  ```
-- **`package.mask`**: Masks external reporting & partner tracking packages:
-  - `chromeos-base/crash-reporter`
-  - `chromeos-base/google-breakpad`
-  - `chromeos-base/rlz`
-  - `chromeos-base/feedback`
+- **`make.defaults`**: Disables telemetry, cloud, enterprise AD/SMB, cross-device, and peripheral USE flags (`-metrics_uploader -rlz -crash_reporting -google_apis -feedback -chromecast -arc -arcvm -arcpp -featured -ml_service -ondevice_speech -ondevice_text_suggestions -federated_service -kerberos -samba -diagnostics -avahi -zeroconf -hiberman -cros_ec -ec_efs -hammerd -hps -nearby -phonehub -smart_lock -fast_pair -assistant -cellular -modemmanager -fusebox`).
+- **`package.mask`**: Masks Google telemetry, experimentation, cloud, enterprise, and auto-mount packages:
+  - `missive`, `featured`, `private_computing`, `drivefs`, `ml`, `odml`, `federated-service`
+  - `crash-reporter`, `google-breakpad`, `rlz`, `feedback`
+  - `authpolicyd`, `smbprovider`, `smbfs`, `oobe_config`, `rmad`, `diagnostics`, `hiberman`
+  - `p2p`, `net-dns/avahi`, `sys-fs/rar2fs`, `sys-fs/fuse-zip`, `sys-fs/avfs`, `hammerd`, `hps`, `rgbkbd`, `biod`, `modemmanager`, `hermes`
 
-### `platform2` Runtime Level (`0003-disable-telemetry-metrics-rlz.patch`)
-- `metrics/metrics_daemon.cc`: Turns `MetricsDaemon::UploadSample()` into a local no-op returning `true` without staging or transmitting UMA samples, and forces `IsGuestModeOrConsentDisabled()` to `true`.
-- `crash-reporter/crash_sender.cc`: Suppresses external crash dump uploads (`--dry_run` local inspection remains possible if manually invoked by the device owner).
+### `platform2` Runtime & Time Sync (`0003` & `0005` Patches + `chrony-nts.conf`)
+- **`0003-disable-telemetry-metrics-rlz.patch`**: Turns `MetricsDaemon::UploadSample()` into a local no-op and disables external `crash_sender` transmission.
+- **`0005-degoogle-captive-portal-and-time.patch`**: Disables `shill` captive-portal HTTP/S probing, blocks `cros-disks` archive FUSE auto-mounters, and disables Google HTTPS `tlsdate` probing.
+- **`/etc/chrony/chrony.conf` (`chrony-nts.conf`)**: Replaces `tlsdate` with RFC 8915 Network Time Security (`time.cloudflare.com iburst nts`, `nts.netnod.se iburst nts`).
 
 ## 3. Pinning `update_engine` to Offutt (`0002-update-engine-offutt-pinning.patch`)
 

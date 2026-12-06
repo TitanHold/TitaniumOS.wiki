@@ -11,13 +11,15 @@ python3 scripts/verify-repo.py
 ```
 
 `verify-repo.py` enforces:
-1. **Required Structure**: Presence of license, docs, GN args, and all 4 ordered patches in `patches/chromiumos/SERIES`.
-2. **Chromium & VM Policies**: Valid JSON in `titaniumos-hardening.json` and `vm-hardening.json`, asserting strict defaults (`DefaultJavaScriptJitSetting == 2`, `MetricsReportingEnabled is False`, `SyncDisabled is True`, `SitePerProcess is True`, `crosvm.enable_gpu_virgl is False`, `crosvm.enable_usb_passthrough is False`).
-3. **Manifest Integrity**: Valid XML in `manifests/local_manifest.xml` referencing `TitaniumOS` and `hardened_malloc`.
-4. **Kconfig Consistency**: Zero duplicate/contradictory keys in `kernel/configs/titaniumos-amd64-hardening.config`, verifying mandatory `=y` protections (`CONFIG_CFI_CLANG`, `CONFIG_DM_VERITY_VERIFY_ROOTHASH_SIG`, etc.) and mandatory disabled interfaces (`CONFIG_DEVMEM`, `CONFIG_KEXEC`, `CONFIG_IO_URING`, `CONFIG_USERFAULTFD`).
-5. **Script Syntax**: `bash -n` / `sh -n` syntax validation across all shell scripts and wrappers.
-6. **Zero-Google / Offutt Pinning**: Validates `lsb-release.template` against `https://offutt.ca/service/update2` and `{717A4105-A3D6-46E2-9E41-717A41050001}` and scans `overlay-amd64-titanium/` to forbid upstream Google Omaha or telemetry endpoints.
-7. **Firewall Rules**: Verifies `titaniumos-firewall.nft` uses `policy drop` on `input` and blocks guest RFC1918/link-local ranges.
+1. **Required Structure**: Presence of license, docs (including `docs/EXCLUSIONS.md`), GN args, and all 5 ordered patches in `patches/chromiumos/SERIES`.
+2. **Chromium & VM Policies**: Valid JSON in `titaniumos-hardening.json` and `vm-hardening.json`, asserting strict defaults (`DefaultJavaScriptJitSetting == 2`, `ExtensionInstallBlocklist == ["*"]`, `PrintingEnabled is False`, `VideoCaptureAllowed is False`, `ExternalStorageDisabled is True`, `MetricsReportingEnabled is False`, `SyncDisabled is True`, `SitePerProcess is True`, `crosvm.enable_gpu_virgl is False`, `crosvm.enable_usb_passthrough is False`).
+3. **Chromium GN Args**: Verifies `gn/chromium-titanium.args` sets `pdf_enable_v8 = false`, `pdf_enable_xfa = false`, `enable_nacl = false`, `enable_printing = false`, `enable_captive_portal_detection = false`, `enable_nearby_sharing = false`, and `use_kerberos = false`.
+4. **Manifest Integrity**: Valid XML in `manifests/local_manifest.xml` referencing `TitaniumOS` and `hardened_malloc`.
+5. **Kconfig Consistency**: Zero duplicate/contradictory keys in `kernel/configs/titaniumos-amd64-hardening.config`, verifying mandatory `=y` protections (`CONFIG_CFI_CLANG`, `CONFIG_USER_NS`, `CONFIG_SECCOMP_FILTER`, `CONFIG_DM_VERITY_VERIFY_ROOTHASH_SIG`, etc.) and mandatory disabled interfaces (`CONFIG_IA32_EMULATION`, `CONFIG_COMPAT`, `CONFIG_STAGING`, `CONFIG_DEBUG_FS`, `CONFIG_KPROBES`, `CONFIG_FTRACE`, `CONFIG_X86_MSR`, `CONFIG_NTFS3_FS`, `CONFIG_CIFS`, `CONFIG_BT`, `CONFIG_USB4`, `CONFIG_USB_VIDEO_CLASS`, `CONFIG_DEVMEM`, `CONFIG_KEXEC`, `CONFIG_IO_URING`, `CONFIG_USERFAULTFD`).
+6. **Package Masks & Appliance Profile**: Ensures `profiles/base/package.mask` includes telemetry/cloud/Tier-2 exclusions (`missive`, `featured`, `private_computing`, `drivefs`, `hiberman`, `p2p`, `avahi`, `bluez`, `cups`, `cros-camera`) and verifies `profiles/appliance/{parent,make.defaults,package.mask}`.
+7. **Script Syntax**: `bash -n` / `sh -n` syntax validation across all shell scripts and wrappers.
+8. **Zero-Google / Offutt Pinning**: Validates `lsb-release.template` against `https://offutt.ca/service/update2` and `{717A4105-A3D6-46E2-9E41-717A41050001}` and scans `overlay-amd64-titanium/` to forbid upstream Google Omaha, captive-portal, or telemetry endpoints.
+9. **Firewall Rules**: Verifies `titaniumos-firewall.nft` uses `policy drop` on `input` and blocks guest RFC1918/link-local ranges.
 
 ## GitHub Actions CI (`.github/workflows/ci.yml`)
 

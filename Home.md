@@ -37,9 +37,10 @@ flowchart LR
 5. **[Kernel & Memory Hardening](Kernel-and-Memory-Hardening)** — Linux 6.6 KSPP/Clang CFI Kconfig, runtime sysctls, modprobe blacklists, and GrapheneOS `hardened_malloc`.
 6. **[Hardened Chromium Browser](Hardened-Chromium-Browser)** — Vanadium-equivalent GN compile flags, managed enterprise policies, JIT-disabled defaults, and renderer flags.
 7. **[Network & VM Isolation](Network-and-VM-Isolation)** — Default-drop `nftables` policy, guest VM RFC1918/link-local egress isolation, `shill` Wi-Fi MAC randomization, and hardened `crosvm`.
+8. **[Dropped ChromiumOS Features](Dropped-ChromiumOS-Features)** — Complete Tier 1 & Tier 2 exclusion catalog (`missive`, `featured`, PDFium V8/XFA, 32-bit compat, USBGuard, NTS `chrony`, `profiles/appliance`) and preserved sandboxing invariants.
 
 ### Operations, Building, & Verification
-8. **[Verified Boot & Key Management](Verified-Boot-and-Key-Management)** — Offline key generation (`PK`, `KEK`, `db`, `vboot`, Offutt RSA-4096 + Ed25519) and UEFI enrollment.
-9. **[Building from Source](Building-from-Source)** — Syncing upstream ChromiumOS with `manifests/local_manifest.xml`, applying `SERIES` patches, and running `build-image.sh`.
-10. **[Installation & Verification](Installation-and-Verification)** — Pre-flash cryptographic verification (`offutt-ctl verify-payload`), USB installation, and post-boot host audits.
-11. **[Contributing & CI](Contributing-and-CI)** — Running `scripts/verify-repo.py`, patch hygiene, and GitHub Actions SHA-256 repository workflows.
+9. **[Verified Boot & Key Management](Verified-Boot-and-Key-Management)** — Offline key generation (`PK`, `KEK`, `db`, `vboot`, Offutt RSA-4096 + Ed25519) and UEFI enrollment.
+10. **[Building from Source](Building-from-Source)** — Syncing upstream ChromiumOS with `manifests/local_manifest.xml`, applying `SERIES` patches, and running `build-image.sh`.
+11. **[Installation & Verification](Installation-and-Verification)** — Pre-flash cryptographic verification (`offutt-ctl verify-payload`), USB installation, and post-boot host audits.
+12. **[Contributing & CI](Contributing-and-CI)** — Running `scripts/verify-repo.py`, patch hygiene, and GitHub Actions SHA-256 repository workflows.
