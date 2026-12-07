@@ -14,6 +14,9 @@ flowchart TD
 
 Any modification to `/etc/chromium/policies/managed/titaniumos-hardening.json`, `/etc/sysctl.d/99-titaniumos-kspp.conf`, `/etc/nftables/titaniumos-firewall.nft`, `/etc/update_engine.conf`, or `/usr/share/update_engine/` breaks `dm-verity` root verification (`dm_verity.error_behavior=eio`) and refuses execution.
 
+> [!NOTE]
+> **Future Stage 0 Hardware Companion:** For generic or legacy x86_64 motherboards lacking hardware-enforced firmware gating, the planned **[Titanium RoT](Titanium-RoT)** (`adpaolucci/titanium-rot`) project adds an external `STM32H723` + discrete SPI TPM 2.0 + USB HSM bridge that verifies SPI BIOS flash while holding `RST#` prior to Stage 01 UEFI execution.
+
 ## Portage Overlay Hierarchy
 
 `overlay-amd64-titanium/metadata/layout.conf` inherits directly from `portage-stable`, `chromiumos`, `eclass-overlay`, and `amd64-generic`, with `profiles/base/parent` set to `amd64-generic:base`:

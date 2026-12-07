@@ -23,6 +23,7 @@ flowchart LR
     B -->|"Signed offline via Ed25519 + ML-DSA-87 + RSA-4096"| O["Offutt (offutt-ctl & offutt-server)"]
     O -->|"TLS 1.3 (X25519MLKEM768) Omaha v3 OTA"| D["amd64-titanium Devices"]
     W["TitaniumOS.org"] -->|"Zero-third-party docs & verification guides"| D
+    R["Titanium RoT (Planned)"] -.->|"External SPI BIOS gating + OOB attestation"| D
 ```
 
 ## Wiki Index
@@ -46,3 +47,8 @@ flowchart LR
 12. **[Installation & Verification](Installation-and-Verification)** — Pre-flash cryptographic verification (`offutt-ctl verify-payload --mldsa87-sig ... --expected-sha512 ...`), USB installation, and post-boot host audits.
 13. **[Contributing & CI](Contributing-and-CI)** — Running `scripts/verify-repo.py`, patch hygiene, and GitHub Actions SHA-256 repository workflows.
 14. **[Updates, Patching, & CVE Monitoring](Updates-Patching-and-CVE-Monitoring)** — GrapheneOS vs. ChromiumOS release mechanics, linear `SERIES` rebasing, staged Offutt channel gates, and automated upstream CVE feeds.
+
+### Future Hardware: Titanium RoT
+15. **[Titanium RoT Overview](Titanium-RoT)** — Planned external `STM32H723` + SPI TPM 2.0 + USB HSM Platform Root of Trust (`adpaolucci/titanium-rot`), competitive positioning, and 3-phase roadmap.
+16. **[Titanium RoT Hardware Design](Titanium-RoT-Hardware-Design)** — Prototype BoM, conflict-free `STM32H723ZGT6` pinout, `TS3A27518E` SPI mux, `SN74AVC4T774` isolator, `BSS138` reset gate, and dual 12/14-1 pin TPM headers.
+17. **[Titanium RoT Boot Protocol](Titanium-RoT-Boot-Protocol)** — `S0`–`S7` cold-boot state machine, safe Hi-Z SPI bus handover, TPM 2.0 PCR extension & dual-signing, and Composite USB Gadget protocol.
