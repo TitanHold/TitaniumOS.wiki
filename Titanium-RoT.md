@@ -83,7 +83,7 @@ flowchart TB
 
 | Dimension | Compact Linux SoC (`Rockchip RV1106`) | Bare-Metal / RTOS Rust (`STM32H723ZGT6`) |
 | :--- | :--- | :--- |
-| **Cold-Boot Gating Latency** | **Slow (1.5–4 s):** BootROM → SPL → U-Boot → Linux → daemon; creates an `RST#` race condition without an external fail-closed hardware latch. | **Instant (< 15 ms wake; < 400 ms verify):** Jumps straight to Rust `#[entry]` on `5VSB`; DMA-hashes 8 MB SPI flash + SHA-256 before monitor wake. |
+| **Cold-Boot Gating Latency** | **Slow (1.5–4 s):** BootROM → SPL → U-Boot → Linux → daemon; creates an `RST#` race condition without an external fail-closed hardware latch. | **Instant (< 5 ms wake; < 400 ms verify):** Jumps straight to Rust `#[entry]` on `5VSB`; DMA-hashes 8 MB SPI flash + SHA-256 before monitor wake. |
 | **USB HSM & TPM 2.0 Stack** | **Turnkey:** Mainline Linux `tpm_tis_spi`, `libusb`, `OpenSC`, and `libyubihsm` allow fast prototyping. | **Minimalist `no_std`:** ~400 lines of TIS SPI framing + `embassy-usb` CCID host driver for Nitrokey HSM 2 / SmartCard-HSM. |
 | **Attack Surface & Patching** | **Large (~10M+ lines of C):** Kernel, U-Boot, OpenSSL, and libc require continuous CVE patching and `dm-verity` rootfs maintenance. | **Minimal (~15k–30k lines of Rust):** Memory-safe `no_std` firmware with MPU isolation, zero filesystem/shell, and STM32 SBSFU secure boot. |
 | **Standby Power (`5VSB`)** | ~150–300 mA @ 5V with DDR RAM and eMMC/NAND rails. | ~30–60 mA @ 3.3V from single-chip LQFP-144; safe on legacy ATX `5VSB` rails. |

@@ -1,6 +1,6 @@
 # Network & VM Isolation
 
-Pillar 4 enforces strict host firewalling, wireless identifier privacy, and hardened `crosvm` defaults via `chromeos-base/titaniumos-net-vm-isolation`.
+Pillar 4 enforces strict host firewalling, wireless identifier privacy, and hardened `crosvm` defaults via `chromeos-base/titaniumos-net-vm-isolation` and `0010-vm-tools-concierge-hardening.patch`.
 
 ## 1. Host & Guest VM Firewall (`titaniumos-firewall.nft`)
 
@@ -26,8 +26,9 @@ Invoked by `/etc/init/titaniumos-net-hardening.conf`:
 1. Sets `shill` D-Bus property `WiFi.ScanMACPolicy` to `"Random"` on `org.chromium.flimflam`.
 2. Scans `/sys/class/net/*` for wireless devices (`wireless/` or `phy80211/`) not currently `up`, generates a cryptographically random locally-administered unicast MAC (`x2:xx:xx:xx:xx:xx` from `/dev/urandom`), and applies it via `ip link set address` before association.
 
-## 3. Hardened `crosvm` Defaults (`vm-hardening.json` & `crosvm-seccomp-strict.policy`)
+## 3. Hardened `crosvm` Defaults (`vm-hardening.json`, `0010`, & `crosvm-seccomp-strict.policy`)
 
+- **`0010-vm-tools-concierge-hardening.patch`** (`vm_tools/concierge/vm_builder.cc` `VmBuilder::BuildRunParams()`) reads `/etc/titaniumos/vm-hardening.json` at launch time to strip `--gpu`, `--gpu-render-server`, `--shared-dir`, and `--disable-sandbox`, and append `--no-smt` and `--no-usb`.
 - **`/etc/titaniumos/vm-hardening.json`**:
   - `sandbox_enabled: true`
   - `enable_gpu_virgl: false` and `enable_vulkan: false` (eliminates untrusted host virglrenderer 3D GPU shader parsing from guest VMs)
@@ -35,3 +36,4 @@ Invoked by `/etc/init/titaniumos-net-hardening.conf`:
   - `shared_folder_default: "none"`, `disable_smt: true`
 - **`/usr/share/policy/crosvm-seccomp-strict.policy`**:
   - Returns `EPERM` inside `crosvm` jails for `io_uring_setup`, `io_uring_enter`, `io_uring_register`, `userfaultfd`, `bpf`, `kexec_load`, `kexec_file_load`, `ptrace`, `process_vm_readv`, `process_vm_writev`, `perf_event_open`, `keyctl`, `add_key`, and `request_key`.
+- **`profiles/appliance`**: Strips `crosvm`, `vm_host_tools`, `chunnel`, `seneschal`, and `termina-dlc` entirely while retaining host `nftables` and MAC randomization (`titaniumos-net-vm-isolation`).

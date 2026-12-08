@@ -1,27 +1,38 @@
 # Installation & Verification
 
-Before flashing any TitaniumOS disk image or OTA payload, verify its cryptographic provenance independently using `offutt-ctl`.
+Before flashing or booting any TitaniumOS disk image, VHDX archive, or OTA payload, verify its cryptographic provenance independently using `ssh-keygen`, `sha512sum`, and `offutt-ctl`.
 
 ## 1. Hardware Checklist (`amd64-generic`)
 
-- x86_64-v2+ processor with Intel VT-d or AMD-Vi IOMMU
-- Discrete or firmware TPM 2.0
+- `x86_64-v2+` processor with Intel VT-d or AMD-Vi IOMMU
+- Discrete or firmware TPM 2.0 (production `profiles/base` enforces pure TPM 2.0 `-tpm tpm2 -tpm_dynamic` paired with `0011-vboot-tpm2-uefi-nvread-authread.patch` for UEFI/OVMF/Hyper-V `TPMA_NV_AUTHREAD` NV spaces)
 - UEFI firmware supporting custom Secure Boot `PK` / `KEK` / `db` key enrollment
-- 16 GB+ USB installer drive and >= 32 GB internal NVMe/SSD (A/B dual-slot root + kernel + encrypted stateful partition)
+- 16 GB+ USB installer drive and `>= 32 GB` internal NVMe/SSD (A/B dual-slot root + kernel + encrypted stateful partition)
 
-## 2. Verify Signed Catalog & Payload Offline
+## 2. Verify Signed Artifacts & Offutt Catalog Offline
 
 ```bash
-# 1. Fetch signed Offutt catalog and verify hybrid Ed25519 + ML-DSA-87 signatures & expiration
+# 1. Verify release bundle checksums (if using packaged GCP/release archive)
+sha512sum -c SHA512SUMS.txt
+
+# 2. Verify OpenSSH ECDSA P-521 release signature (.sig) on disk image or full payload
+ssh-keygen -Y verify \
+  -f ./allowed_signers \
+  -I release@titaniumos.org \
+  -n titaniumos-images \
+  -s ./titaniumos-2026.12.08.1-amd64-titanium.bin.sig \
+  < ./titaniumos-2026.12.08.1-amd64-titanium.bin
+
+# 3. Fetch signed Offutt catalog and verify hybrid Ed25519 + ML-DSA-87 signatures & expiration
 curl -fsSLO https://offutt.ca/api/v1/catalog.json
 offutt-ctl verify-catalog \
   --catalog ./catalog.json \
   --pubkey ./offutt-ed25519.pub \
   --mldsa87-pubkey ./offutt-mldsa87.pub
 
-# 2. Verify SHA-512, RSA-4096 metadata signature, and hybrid Ed25519 + ML-DSA-87 payload bindings
+# 4. Verify SHA-512, RSA-4096 metadata signature, and hybrid Ed25519 + ML-DSA-87 payload bindings
 offutt-ctl verify-payload \
-  --file ./titaniumos-2026.12.05.0-full.bin \
+  --file ./titaniumos-2026.12.08.1-full.bin \
   --rsa-pubkey ./update-payload-key.pub.pem \
   --ed25519-pubkey ./offutt-ed25519.pub \
   --mldsa87-pubkey ./offutt-mldsa87.pub \
@@ -32,17 +43,49 @@ offutt-ctl verify-payload \
   --expected-sha512 <SHA512_HEX>
 ```
 
-## 3. Flash Installer Media
+Detached image PQC attestation bundles (`titaniumos-<VERSION>-amd64-titanium.bin.offutt.sig.json`) record `ML-DSA-87 + Ed25519 + RSA-4096 + SHA-512` signatures produced by `offutt-ctl sign-payload`.
 
+## 3. Flash Physical Media or Launch Hyper-V Gen 2 VM
+
+### Physical USB Installer
 ```bash
-sudo dd if=./titaniumos-2026.12.05.0-amd64-titanium.bin \
+sudo dd if=./titaniumos-2026.12.08.1-amd64-titanium.bin \
   of=/dev/sdX bs=4M status=progress conv=fsync
 sync
 ```
 
 Enroll your UEFI Secure Boot `db`, `KEK`, and `PK` keys (see [Verified Boot & Key Management](Verified-Boot-and-Key-Management)), boot the USB drive, install to internal storage, and complete offline local account setup in OOBE.
 
-## 4. Post-Boot Runtime Audits
+### Hyper-V Generation 2 VHDX (Windows 11)
+When testing `--hyperv` builds packaged via `scripts/gcp/package-build-archive.sh --with-vhdx`, use `vm/Setup-TitaniumOS-HyperV.ps1` from an elevated Windows PowerShell 5.1+ prompt:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\vm\Setup-TitaniumOS-HyperV.ps1 `
+  -VhdxZstPath .\vm\titaniumos-2026.12.08.1-amd64-titanium.vhdx.zst `
+  -EnableTpm -ForceRecreate
+```
+
+- Streams `.vhdx.zst` decompression via Git for Windows `libzstd.dll` and checks the 8-byte `'vhdxfile'` magic header.
+- Provisions a Generation 2 VM (`4` vCPUs, `4096 MB` static RAM, COM1 named pipe `\\.\pipe\titaniumos-com1`, optional vTPM 2.0 `-EnableTpm`).
+- Validates optional `-UefiPkAuthPath`, `-UefiKekAuthPath`, and `-UefiDbAuthPath` `.auth` payloads; because Hyper-V Gen 2 does not support host-side WMI NVRAM injection of custom `PK`/`KEK`/`db`, enroll `.auth` files inside UEFI firmware before toggling `-EnableSecureBoot`.
+
+## 4. Automated KVM 3-Boot & Tamper Verification (`verify-kvm.py`)
+
+`scripts/gcp/verify-kvm.py` validates built images under OVMF UEFI + KVM across Boot 1, Boot 2 (persistent `encstateful` + TPM reset), and Boot 3 (orphan-vault recovery):
+
+```bash
+python3 scripts/gcp/verify-kvm.py \
+  --profile base \
+  --swtpm \
+  --test-verity-tamper
+```
+
+- `--profile base|appliance|dev-autologin`: Selects expected rootfs/session assertions (e.g., `appliance` asserts zero `crosvm`/`vm_host_tools` artifacts; `base`/`appliance` auto-enable `--swtpm`).
+- `--swtpm`: Attaches a `swtpm` TPM 2.0 emulator (`tpm-tis`) and tears it down across Boot 1 -> Boot 2 to verify `0011` (`TPM2_NV_Read` on `0x800005`) survives hardware TPM `#RESET`.
+- `--test-verity-tamper`: Flips 1 bit inside `ROOT-A` on a throwaway copy and confirms `dm-verity` (`dm_verity.error_behavior=eio`) rejects boot.
+- Confirms `sbsign`/`sbverify`, `vboot` `KERN-A`, zero unsigned `.ko` kernel modules, zero non-allowlisted SELinux AVC denials, zero seccomp `SIGSYS`, `ChromeOS` `lsb-release` / `TitaniumOS` `os-release`, and `hardened_malloc=ACTIVE` across all 10 listed daemons.
+
+## 5. Post-Boot Runtime Audits
 
 Once booted, verify active security invariants on the system:
 
@@ -50,15 +93,20 @@ Once booted, verify active security invariants on the system:
 # Confirm dm-verity root partition is active
 sudo dmsetup status vroot
 
-# Confirm KSPP sysctl enforcement
+# Confirm KSPP sysctl enforcement (ptrace_scope = 2)
 sysctl kernel.kptr_restrict kernel.yama.ptrace_scope kernel.io_uring_disabled kernel.unprivileged_bpf_disabled
 
 # Confirm nftables guest isolation & default-drop input policy
 sudo nft list table inet titaniumos_fw
 
 # Confirm update_engine is pinned to Offutt + PQC ML-DSA-87 key
-cat /etc/update_engine.conf
+cat /etc/titaniumos/update_engine.conf
 
-# Confirm Chromium PQC TLS policy (PostQuantumKeyAgreementEnabled + SSLVersionMin)
+# Confirm Chromium PQC TLS & DuckDuckGo branding policies (zero overlapping keys)
 cat /etc/chromium/policies/managed/titaniumos-hardening.json
+cat /etc/chromium/policies/managed/titaniumos-branding.json
+
+# Confirm hardened_malloc preload list (10 daemons) & signed kernel modules
+cat /etc/titaniumos/hardened-malloc-daemons.list
+cat /proc/sys/kernel/modules_disabled || true
 ```
