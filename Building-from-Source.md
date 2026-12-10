@@ -5,7 +5,7 @@ TitaniumOS layers cleanly on top of an upstream ChromiumOS checkout using `manif
 ## Prerequisites
 
 - **Build Host**: Ubuntu 22.04 or 24.04 x86_64, `>= 32 GB` RAM, `>= 200 GB` free NVMe space.
-- **Tools**: ChromiumOS `depot_tools` (`repo`, `cros_sdk`), OpenSSL 3.x, OpenSSH (`ssh-keygen`), `sbsign`/`sbverify` (`sbsigntool`), `efitools` (for UEFI `.esl`/`.auth`), Python 3.12+, and `offutt-ctl` built from [`adpaolucci/Offutt`](https://github.com/adpaolucci/Offutt).
+- **Tools**: ChromiumOS `depot_tools` (`repo`, `cros_sdk`), OpenSSL 3.x, OpenSSH (`ssh-keygen`), `sbsign`/`sbverify` (`sbsigntool`), `efitools` (for UEFI `.esl`/`.auth`), Python 3.12+, and `offutt-ctl` built from [`adpaolucci/Offutt`](https://github.com/TitanHold/Offutt).
 
 ## Step 1: Sync ChromiumOS + TitaniumOS Manifest
 
@@ -13,7 +13,7 @@ TitaniumOS layers cleanly on top of an upstream ChromiumOS checkout using `manif
 mkdir -p chromiumos && cd chromiumos
 repo init -u https://chromium.googlesource.com/chromiumos/manifest -b stable
 mkdir -p .repo/local_manifests
-curl -fsSL https://raw.githubusercontent.com/adpaolucci/TitaniumOS/main/manifests/local_manifest.xml \
+curl -fsSL https://raw.githubusercontent.com/TitanHold/TitaniumOS/main/manifests/local_manifest.xml \
   -o .repo/local_manifests/titaniumos.xml
 repo sync -j"$(nproc)"
 ```

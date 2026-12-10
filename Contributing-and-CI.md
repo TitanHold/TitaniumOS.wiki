@@ -41,4 +41,4 @@ bash scripts/run-tests.sh --strict --fuzz-seconds 20
 
 ## Security Disclosures
 
-Report unpatched vulnerabilities privately via GitHub Security Advisories on [`adpaolucci/TitaniumOS`](https://github.com/adpaolucci/TitaniumOS/security) (or [`adpaolucci/Offutt`](https://github.com/adpaolucci/Offutt/security) for update server/protocol bugs).
+Report unpatched vulnerabilities privately via GitHub Security Advisories on [`adpaolucci/TitaniumOS`](https://github.com/TitanHold/TitaniumOS/security) (or [`adpaolucci/Offutt`](https://github.com/TitanHold/Offutt/security) for update server/protocol bugs).

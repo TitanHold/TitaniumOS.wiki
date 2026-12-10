@@ -66,4 +66,4 @@ TitaniumOS patches `src/platform2`:
   ```
 - `update_engine/cros/omaha_request_action.cc` refuses any update URL not prefixed by `https://offutt.ca/`, disables LAN P2P updates (`disable_p2p_ = true`), and enforces hybrid Ed25519 + FIPS 204 ML-DSA-87 + SHA-512 verification (`require_pqc_hybrid_sig_ = true`).
 
-See the [Offutt Wiki](https://github.com/adpaolucci/Offutt/wiki) for server-side verification details.
+See the [Offutt Wiki](https://github.com/TitanHold/Offutt/wiki) for server-side verification details.

@@ -30,6 +30,6 @@
 #### Ecosystem Links
 - [Website — titaniumos.org](https://titaniumos.org)
 - [Titanium RoT Spec — titaniumos.org/rot.html](https://titaniumos.org/rot.html)
-- [Offutt Update Server Wiki](https://github.com/adpaolucci/Offutt/wiki)
-- [TitaniumOS Repository](https://github.com/adpaolucci/TitaniumOS)
-- [Offutt Repository](https://github.com/adpaolucci/Offutt)
+- [Offutt Update Server Wiki](https://github.com/TitanHold/Offutt/wiki)
+- [TitaniumOS Repository](https://github.com/TitanHold/TitaniumOS)
+- [Offutt Repository](https://github.com/TitanHold/Offutt)
