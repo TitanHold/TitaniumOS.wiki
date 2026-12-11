@@ -5,7 +5,7 @@ TitaniumOS layers cleanly on top of an upstream ChromiumOS checkout using `manif
 ## Prerequisites
 
 - **Build Host**: Ubuntu 22.04 or 24.04 x86_64, `>= 32 GB` RAM, `>= 200 GB` free NVMe space.
-- **Tools**: ChromiumOS `depot_tools` (`repo`, `cros_sdk`), OpenSSL 3.x, OpenSSH (`ssh-keygen`), `sbsign`/`sbverify` (`sbsigntool`), `efitools` (for UEFI `.esl`/`.auth`), Python 3.12+, and `offutt-ctl` built from [`adpaolucci/Offutt`](https://github.com/TitanHold/Offutt).
+- **Tools**: ChromiumOS `depot_tools` (`repo`, `cros_sdk`), OpenSSL 3.5+, OpenSSH (`ssh-keygen`), `sbsign`/`sbverify` (`sbsigntool`), `efitools` (for UEFI `.esl`/`.auth`), Python 3.12+, and `offutt-ctl` built from [`TitanHold/Offutt`](https://github.com/TitanHold/Offutt).
 
 ## Step 1: Sync ChromiumOS + TitaniumOS Manifest
 
@@ -19,11 +19,11 @@ repo sync -j"$(nproc)"
 ```
 
 `local_manifest.xml` checks out:
-- `adpaolucci/TitaniumOS` (`main`) -> `src/overlays/overlay-amd64-titanium-repo`
+- `TitanHold/TitaniumOS` (`main`) -> `src/overlays/overlay-amd64-titanium-repo`
 - `GrapheneOS/hardened_malloc` (`refs/tags/13`) -> `src/third_party/hardened_malloc`
 
 > [!WARNING]
-> **SHA-256 `git-repo` Compatibility Caveat:** `adpaolucci/TitaniumOS` uses `extensions.objectformat=sha256`. Older `git-repo` clients initialize bare mirrors as SHA-1 by default and fail with `fatal: mismatched algorithms: client sha1; server sha256`. If `repo sync` hits that error, remove `local_manifests/titaniumos.xml` during `repo sync` and clone `adpaolucci/TitaniumOS` directly into `src/overlays/overlay-amd64-titanium-repo` and `GrapheneOS/hardened_malloc` (`refs/tags/13`) into `src/third_party/hardened_malloc` (as automated in `scripts/bootstrap-gcp.sh`).
+> **SHA-256 `git-repo` Compatibility Caveat:** `TitanHold/TitaniumOS` uses `extensions.objectformat=sha256`. Older `git-repo` clients initialize bare mirrors as SHA-1 by default and fail with `fatal: mismatched algorithms: client sha1; server sha256`. If `repo sync` hits that error, remove `local_manifests/titaniumos.xml` during `repo sync` and clone `TitanHold/TitaniumOS` directly into `src/overlays/overlay-amd64-titanium-repo` and `GrapheneOS/hardened_malloc` (`refs/tags/13`) into `src/third_party/hardened_malloc` (as automated in `scripts/bootstrap-gcp.sh`).
 
 ## Step 2: Generate & Encrypt Offline Signing Keys
 
@@ -42,7 +42,7 @@ See [Verified Boot & Key Management](Verified-Boot-and-Key-Management) for detai
 
 ## Step 3: Dry-Run or Apply Patch Series
 
-`scripts/apply-patches.sh` reads `patches/chromiumos/SERIES` in order across 11 patches (`0001`–`0011`):
+`scripts/apply-patches.sh` reads `patches/chromiumos/SERIES` in order across 12 patches (`0001`–`0012`):
 1. `src/platform2`: `0001-oobe-local-offline-accounts.patch`
 2. `src/platform2`: `0002-update-engine-offutt-pinning.patch`
 3. `src/platform2`: `0003-disable-telemetry-metrics-rlz.patch`
@@ -54,6 +54,7 @@ See [Verified Boot & Key Management](Verified-Boot-and-Key-Management) for detai
 9. `src/platform2`: `0009-cros-disks-optional-smbfs-helper.patch`
 10. `src/platform2`: `0010-vm-tools-concierge-hardening.patch`
 11. `src/platform/vboot_reference`: `0011-vboot-tpm2-uefi-nvread-authread.patch`
+12. `src/platform2`: `0012-libhwsec-tpm2-uefi-current-user-pcr11.patch`
 
 ```bash
 DRY_RUN=true ./src/overlays/overlay-amd64-titanium-repo/scripts/apply-patches.sh "$(pwd)"

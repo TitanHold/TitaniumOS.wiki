@@ -1,6 +1,6 @@
 # Contributing & CI
 
-All contributions to `adpaolucci/TitaniumOS` must uphold zero-telemetry invariants, reproducible Portage packaging (`EAPI=7`), LF + BOM-free UTF-8 encoding on Linux/Markdown files (BOM-free UTF-8 on `.ps1` scripts), Portage `-rN` revision bumps when editing package payloads inside `overlay-amd64-titanium/`, and automated compliance checks.
+All contributions to `TitanHold/TitaniumOS` must uphold zero-telemetry invariants, reproducible Portage packaging (`EAPI=7`), LF + BOM-free UTF-8 encoding on Linux/Markdown files (BOM-free UTF-8 on `.ps1` scripts), Portage `-rN` revision bumps when editing package payloads inside `overlay-amd64-titanium/`, and automated compliance checks.
 
 ## Automated Repository Verifier (`scripts/verify-repo.py`)
 
@@ -41,4 +41,4 @@ bash scripts/run-tests.sh --strict --fuzz-seconds 20
 
 ## Security Disclosures
 
-Report unpatched vulnerabilities privately via GitHub Security Advisories on [`adpaolucci/TitaniumOS`](https://github.com/TitanHold/TitaniumOS/security) (or [`adpaolucci/Offutt`](https://github.com/TitanHold/Offutt/security) for update server/protocol bugs).
+Report unpatched vulnerabilities privately via GitHub Security Advisories on [`TitanHold/TitaniumOS`](https://github.com/TitanHold/TitaniumOS/security) (or [`TitanHold/Offutt`](https://github.com/TitanHold/Offutt/security) for update server/protocol bugs).

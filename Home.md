@@ -34,7 +34,7 @@ flowchart LR
 ### Architecture & Security Model
 1. **[Architecture Overview](Architecture-Overview)** — Verified Boot chain, Portage overlay graph, `base`/`appliance`/`dev-autologin` profiles, `WS-2.5` bare-metal hardware parity, and dual-allocator design (`hardened_malloc` + PartitionAlloc MiraclePtr).
 2. **[Threat Model](Threat-Model)** — Protected assets, adversary capabilities, hardware root-of-trust boundaries on `amd64-generic`, and non-goals.
-3. **[GrapheneOS Parity Matrix](GrapheneOS-Parity-Matrix)** — Side-by-side mapping of GrapheneOS protections to concrete TitaniumOS overlays, configs, and 11-patch `SERIES`.
+3. **[GrapheneOS Parity Matrix](GrapheneOS-Parity-Matrix)** — Side-by-side mapping of GrapheneOS protections to concrete TitaniumOS overlays, configs, and 12-patch `SERIES`.
 
 ### The Four Hardening Pillars & PQC
 4. **[De-Googling & Offline Accounts](De-Googling-and-Offline-Accounts)** — Stripping Gaia OAuth (`0001`), `metrics_daemon`/`crash-reporter` (`0003`), `featured` daemon (`libfeatures.so`), `cups` (`libcups.so.2` stub), branding/DuckDuckGo start page (`titaniumos-branding`), and Offutt pinning (`/etc/titaniumos/update_engine.conf`).
@@ -46,10 +46,10 @@ flowchart LR
 
 ### Operations, Building, & Verification
 10. **[Verified Boot & Key Management](Verified-Boot-and-Key-Management)** — Offline key generation (`PK`, `KEK`, `db` `.der`/`.esl`/`.auth`, RSA-8192 `vboot`, ECDSA P-521, Offutt RSA-4096 + Ed25519 + ML-DSA-87), `encrypt-keys.sh`, and UEFI enrollment.
-11. **[Building from Source](Building-from-Source)** — Syncing upstream ChromiumOS (`local_manifest.xml` SHA-256 `git-repo` caveat), applying `0001`–`0011` `SERIES` patches, and running `build-image.sh` (`--profile`, `--hyperv`).
+11. **[Building from Source](Building-from-Source)** — Syncing upstream ChromiumOS (`local_manifest.xml` SHA-256 `git-repo` caveat), applying `0001`–`0012` `SERIES` patches, and running `build-image.sh` (`--profile`, `--hyperv`).
 12. **[Installation & Verification](Installation-and-Verification)** — Pre-flash cryptographic verification (`ssh-keygen -Y verify`, `offutt-ctl verify-payload`, `SHA512SUMS.txt`), USB & Hyper-V Gen 2 VHDX installation, `verify-kvm.py`, and post-boot host audits.
 13. **[Contributing & CI](Contributing-and-CI)** — Running `scripts/verify-repo.py`, `scripts/run-tests.sh --strict`, patch hygiene, and GitHub Actions SHA-256 repository workflows (`--bits 4096`).
-14. **[Updates, Patching, & CVE Monitoring](Updates-Patching-and-CVE-Monitoring)** — GrapheneOS vs. ChromiumOS release mechanics, linear `0001`–`0011` `SERIES` rebasing, tracked public ChromiumOS forks (`upstream-sources.json`), `hardware-baseline.json`, and automated upstream CVE feeds.
+14. **[Updates, Patching, & CVE Monitoring](Updates-Patching-and-CVE-Monitoring)** — GrapheneOS vs. ChromiumOS release mechanics, linear `0001`–`0012` `SERIES` rebasing, tracked public ChromiumOS forks (`upstream-sources.json`), `hardware-baseline.json`, and automated upstream CVE feeds.
 
 ### Future Hardware: Titanium RoT
 15. **[Titanium RoT Overview](Titanium-RoT)** — Planned external `STM32H723` (`< 5 ms` wake) + SPI TPM 2.0 + USB HSM Platform Root of Trust (`adpaolucci/titanium-rot`), competitive positioning, and 3-phase roadmap.

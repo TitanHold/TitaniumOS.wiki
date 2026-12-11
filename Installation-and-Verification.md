@@ -57,10 +57,10 @@ sync
 Enroll your UEFI Secure Boot `db`, `KEK`, and `PK` keys (see [Verified Boot & Key Management](Verified-Boot-and-Key-Management)), boot the USB drive, install to internal storage, and complete offline local account setup in OOBE.
 
 ### Hyper-V Generation 2 VHDX (Windows 11)
-When testing `--hyperv` builds packaged via `scripts/gcp/package-build-archive.sh --with-vhdx`, use `vm/Setup-TitaniumOS-HyperV.ps1` from an elevated Windows PowerShell 5.1+ prompt:
+When testing `--hyperv` builds packaged via `scripts/gcp/package-build-archive.sh --with-vhdx`, use `scripts/hyperv/Setup-TitaniumOS-HyperV.ps1` (tracked in the repository alongside `scripts/hyperv/Capture-HyperV-Serial.ps1`) from an elevated Windows PowerShell 5.1+ prompt:
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\vm\Setup-TitaniumOS-HyperV.ps1 `
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\hyperv\Setup-TitaniumOS-HyperV.ps1 `
   -VhdxZstPath .\vm\titaniumos-2026.12.08.1-amd64-titanium.vhdx.zst `
   -EnableTpm -ForceRecreate
 ```

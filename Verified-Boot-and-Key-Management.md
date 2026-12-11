@@ -22,7 +22,7 @@ Run on an air-gapped machine (`umask 077` enforced; all private keys receive mod
 | `release/` | `id_ecdsa`, `id_ecdsa.pub`, `allowed_signers` | OpenSSH **ECDSA P-521** (`ecdsa-sha2-nistp521`) | Release artifact signing (`ssh-keygen -Y sign -n titaniumos-images`) for disk images (`.bin.sig`) and full OTA payloads (`.sig`). |
 | `offutt/` | `offutt-ed25519.key/.pub`, `offutt-mldsa87.key/.pub`, `update-payload-key.pem/.pub.pem` | **Ed25519** + FIPS 204 **ML-DSA-87** + **RSA-4096** | Offutt hybrid catalog & OTA payload signing. Keep `.key`/`.pem` offline; embed `*.pub*` into `/usr/share/update_engine/` (and `.pub` files on `offutt-server`). |
 
-When `offutt-ctl` (from `adpaolucci/Offutt`) is present on `PATH` or passed via `--offutt-ctl`, `generate-keys.sh` delegates Offutt key generation directly to `offutt-ctl keygen`, creating `offutt-ed25519.{key,pub}`, FIPS 204 `offutt-mldsa87.{key,pub}` (`0600`/`0644`), and `update-payload-key.{pem,pub.pem}`. In OpenSSL-only mode, `generate-keys.sh` invokes `openssl genpkey -algorithm ML-DSA-87` if OpenSSL `>= 3.5` is available, or emits a non-fatal notice instructing release operators to re-run with `--offutt-ctl`.
+When `offutt-ctl` (from `TitanHold/Offutt`) is present on `PATH` or passed via `--offutt-ctl`, `generate-keys.sh` delegates Offutt key generation directly to `offutt-ctl keygen`, creating `offutt-ed25519.{key,pub}`, FIPS 204 `offutt-mldsa87.{key,pub}` (`0600`/`0644`), and `update-payload-key.{pem,pub.pem}`. In OpenSSL-only mode, `generate-keys.sh` invokes `openssl genpkey -algorithm ML-DSA-87` if OpenSSL `>= 3.5` is available, or emits a non-fatal notice instructing release operators to re-run with `--offutt-ctl`.
 
 ## Encrypting Keys at Rest (`scripts/encrypt-keys.sh`)
 
