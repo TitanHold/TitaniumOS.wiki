@@ -1,7 +1,7 @@
 # Titanium RoT Hardware Design
 
 > [!NOTE]
-> Part of the planned **[Titanium RoT](Titanium-RoT)** hardware companion (`adpaolucci/titanium-rot`). Website reference: [titaniumos.org/rot.html](https://titaniumos.org/rot.html#hardware-spec).
+> Part of the planned **[Titanium RoT](Titanium-RoT)** hardware companion (`TitanHold/titanium-rot`). Website reference: [titaniumos.org/rot.html](https://titaniumos.org/rot.html#hardware-spec).
 
 This page consolidates the Prototype Bill of Materials (BoM), conflict-free **STM32H723ZGT6** (LQFP-144) pin allocation, electrical schematics for the SPI bus multiplexer and level shifters, open-drain reset gate, dual-header discrete TPM 2.0 pinouts, and USB HSM power switch wiring.
 

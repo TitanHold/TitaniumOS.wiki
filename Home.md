@@ -52,6 +52,6 @@ flowchart LR
 14. **[Updates, Patching, & CVE Monitoring](Updates-Patching-and-CVE-Monitoring)** — GrapheneOS vs. ChromiumOS release mechanics, linear `0001`–`0012` `SERIES` rebasing, tracked public ChromiumOS forks (`upstream-sources.json`), `hardware-baseline.json`, and automated upstream CVE feeds.
 
 ### Future Hardware: Titanium RoT
-15. **[Titanium RoT Overview](Titanium-RoT)** — Planned external `STM32H723` (`< 5 ms` wake) + SPI TPM 2.0 + USB HSM Platform Root of Trust (`adpaolucci/titanium-rot`), competitive positioning, and 3-phase roadmap.
+15. **[Titanium RoT Overview](Titanium-RoT)** — Planned external `STM32H723` (`< 5 ms` wake) + SPI TPM 2.0 + USB HSM Platform Root of Trust (`TitanHold/titanium-rot`), competitive positioning, and 3-phase roadmap.
 16. **[Titanium RoT Hardware Design](Titanium-RoT-Hardware-Design)** — Prototype BoM, conflict-free `STM32H723ZGT6` pinout, `TS3A27518E` SPI mux, `SN74AVC4T774` isolator, `BSS138` reset gate, and dual 12/14-1 pin TPM headers.
 17. **[Titanium RoT Boot Protocol](Titanium-RoT-Boot-Protocol)** — `S0`–`S7` cold-boot state machine, safe Hi-Z SPI bus handover, TPM 2.0 PCR extension & dual-signing, and Composite USB Gadget protocol.
