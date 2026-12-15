@@ -1,9 +1,17 @@
 # TitaniumOS Wiki
 
 > [!WARNING]
-> **Status: Alpha — Active Development, Not Ready for Public Use.** `TitaniumOS` is in an early Alpha stage and under active development; interfaces, patch series, and image formats may change without notice and it is not yet ready for production or public use. Beta builds are planned for Q1 2027.
+> **Status: Alpha — Experimental No-Login Test/Development Build Published (`dev-autologin`), Not Ready for Production Use.** Initial v1 Alpha test images ([`2026.12.15.4-alpha.1`](https://github.com/TitanHold/TitaniumOS/releases/tag/2026.12.15.4-alpha.1)) ship raw GPT/USB (`.img.zst`), QEMU/KVM (`.qcow2.zst`), and Hyper-V (`.vhdx.zst`) bundles signed with experimental Alpha dev keys. Live `offutt.ca` OTA endpoints remain closed until Beta (planned Q1 2027).
 
 **TitaniumOS** (`amd64-titanium`) is a security-hardened, de-Googled fork of the **ChromiumOS** project targeting `amd64-generic` x86_64 hardware. Its goal is to serve as the ChromiumOS equivalent of **GrapheneOS** for Android: eliminating ambient Google telemetry and identity dependencies while systematically raising the bar against browser, kernel, physical, and network exploitation.
+
+## Experimental v1 Alpha Pre-Release & Screenshots (`2026.12.15.4-alpha.1`)
+
+- **Pre-Release**: [`TitaniumOS v1 Alpha (2026.12.15.4-alpha.1)`](https://github.com/TitanHold/TitaniumOS/releases/tag/2026.12.15.4-alpha.1) *(experimental `dev-autologin` no-login test/dev build; VM & real-hardware USB evaluation only)*.
+
+| Desktop & Offline Start Page | App Launcher (`dev-autologin`) |
+| :---: | :---: |
+| ![TitaniumOS 2026.12.15.4 start page](https://raw.githubusercontent.com/TitanHold/TitaniumOS/main/docs/screenshots/desktop-start.png) | ![TitaniumOS 2026.12.15.4 launcher](https://raw.githubusercontent.com/TitanHold/TitaniumOS/main/docs/screenshots/desktop-launcher.png) |
 
 ## Canonical System Identifiers
 

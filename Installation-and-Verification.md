@@ -2,6 +2,12 @@
 
 Before flashing or booting any TitaniumOS disk image, VHDX archive, or OTA payload, verify its cryptographic provenance independently using `ssh-keygen`, `sha512sum`, and `offutt-ctl`.
 
+> [!CAUTION]
+> **Experimental v1 Alpha Pre-Release ([`2026.12.15.4-alpha.1`](https://github.com/TitanHold/TitaniumOS/releases/tag/2026.12.15.4-alpha.1)):** Published test/development images use `--profile dev-autologin` (auto-login desktop with **no login prompt** and `tpm_insecure_fallback`) and experimental Alpha dev keys for hardware and VM evaluation only.
+> - **Real Hardware USB:** Decompress `titaniumos-2026.12.15.4-amd64-titanium.img.zst` (`zstd -d`) and flash to USB via `dd`, Rufus (DD mode), or BalenaEtcher. ChromiumOS boots directly via `noinitrd` + `dm-verity` `PARTUUID` + writable `STATE` GPT partitions rather than read-only optical ISO 9660 `.iso` images.
+> - **VMs:** Use `titaniumos-2026.12.15.4-amd64-titanium.qcow2.zst` (QEMU/KVM/Proxmox) or `titaniumos-2026.12.15.4-amd64-titanium.vhdx.zst` (Hyper-V Gen 2).
+> - **Public Keys:** `allowed_signers`, `.bin.sig`, `.bin.offutt.sig.json`, and `titaniumos-2026.12.15.4-alpha-pubkeys.tar.gz` include public `{db,KEK,PK}.{crt,der}` UEFI certs and Offutt public keys only (zero private keys).
+
 ## 1. Hardware Checklist (`amd64-generic`)
 
 - `x86_64-v2+` processor with Intel VT-d or AMD-Vi IOMMU
