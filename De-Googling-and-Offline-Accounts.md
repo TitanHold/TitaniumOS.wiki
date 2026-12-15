@@ -10,7 +10,7 @@ TitaniumOS patches `src/platform2`:
 - **`cryptohome/userdataauth.h` & `cryptohome/userdataauth.cc`**:
   - Adds `UserDataAuth::IsLocalAccountOnlyMode() const { return true; }`.
   - In `UserDataAuth::AddAuthFactorWithSession()`, rejects `user_data_auth::AUTH_FACTOR_TYPE_CRYPTOHOME_RECOVERY` with `CRYPTOHOME_ERROR_INVALID_ARGUMENT` so cloud/Gaia recovery escrow factors cannot be registered.
-  - User encrypted home directories remain bound to local passphrase scrypt + TPM 2.0 PCR sealing (`-tpm tpm2 -tpm_dynamic` plus `0011-vboot-tpm2-uefi-nvread-authread.patch` on production profiles).
+  - User encrypted home directories remain bound to local passphrase scrypt + TPM 2.0 PCR sealing (`-tpm tpm2 -tpm_dynamic` plus `0011-vboot-tpm2-uefi-nvread-authread.patch` and `0012-libhwsec-tpm2-uefi-current-user-pcr11.patch` on production profiles).
 - **`login_manager/chrome_setup.cc`**:
   - In `AddUiFlags()`, passes `--disable-gaia-services`, `--disable-cloud-import`, and `--disable-sync` to route OOBE directly to local offline account provisioning (complemented by `--oobe-skip-postlogin` in `/etc/chrome_dev.conf` and `0008-titaniumos-autologin-session.patch`).
 

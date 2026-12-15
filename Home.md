@@ -1,5 +1,8 @@
 # TitaniumOS Wiki
 
+> [!WARNING]
+> **Status: Alpha — Active Development, Not Ready for Public Use.** `TitaniumOS` is in an early Alpha stage and under active development; interfaces, patch series, and image formats may change without notice and it is not yet ready for production or public use. Beta builds are planned for Q1 2027.
+
 **TitaniumOS** (`amd64-titanium`) is a security-hardened, de-Googled fork of the **ChromiumOS** project targeting `amd64-generic` x86_64 hardware. Its goal is to serve as the ChromiumOS equivalent of **GrapheneOS** for Android: eliminating ambient Google telemetry and identity dependencies while systematically raising the bar against browser, kernel, physical, and network exploitation.
 
 ## Canonical System Identifiers

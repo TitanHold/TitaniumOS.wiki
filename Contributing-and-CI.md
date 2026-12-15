@@ -41,4 +41,8 @@ bash scripts/run-tests.sh --strict --fuzz-seconds 20
 
 ## Security Disclosures
 
-Report unpatched vulnerabilities privately via GitHub Security Advisories on [`TitanHold/TitaniumOS`](https://github.com/TitanHold/TitaniumOS/security) (or [`TitanHold/Offutt`](https://github.com/TitanHold/Offutt/security) for update server/protocol bugs).
+Report unpatched vulnerabilities privately through any of the official TitanHold security channels (initial acknowledgement within **72 hours**):
+
+1. **GitHub Private Vulnerability Reporting** on [`TitanHold/TitaniumOS`](https://github.com/TitanHold/TitaniumOS/security/advisories/new) (or [`TitanHold/Offutt`](https://github.com/TitanHold/Offutt/security/advisories/new) for update server/protocol issues).
+2. **Email:** `security@titanhold.ca` (see [SECURITY.md](https://github.com/TitanHold/TitaniumOS/blob/main/SECURITY.md)).
+3. **Encrypted Messaging:** `+1 (437) 332-1211` via **Telegram (`TitanHoldCA`)** or **Signal**.

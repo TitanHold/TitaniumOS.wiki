@@ -38,7 +38,7 @@ When `offutt-ctl` (from `TitanHold/Offutt`) is present on `PATH` or passed via `
 ## UEFI Secure Boot Enrollment Checklist
 
 1. Enter UEFI firmware setup on the target `amd64-generic` host (for Hyper-V Gen 2 VMs, `Setup-TitaniumOS-HyperV.ps1` validates `.auth` payloads on the host, and enrollment still happens inside UEFI firmware before enabling Secure Boot).
-2. Enable **TPM 2.0** (pure TPM 2.0 `-tpm tpm2 -tpm_dynamic` + `0011` on `profiles/base` and `profiles/appliance`) and **Intel VT-d / AMD-Vi (IOMMU)**; disable Legacy/CSM boot.
+2. Enable **TPM 2.0** (pure TPM 2.0 `-tpm tpm2 -tpm_dynamic` + `0011` + `0012` on `profiles/base` and `profiles/appliance`) and **Intel VT-d / AMD-Vi (IOMMU)**; disable Legacy/CSM boot.
 3. Clear factory Secure Boot databases (`Reset to Setup Mode`) to evict default Microsoft/OEM keys.
 4. Enroll keys in strict order:
    1. **Signature Database (`db`)**: `uefi/db.auth` (or `db.der` / `db.esl`)

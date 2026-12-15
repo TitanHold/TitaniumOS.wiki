@@ -39,7 +39,7 @@ TitaniumOS removes Google-coupled services, legacy 32-bit compatibility layers, 
 3. **USBGuard & Thunderbolt/USB4 Blocking**:
    - `/etc/usbguard/rules.conf` permits root hubs (`09:00:*`) and wired boot HID keyboards/mice (`03:01:01`, `03:01:02`) while rejecting untrusted USB storage (`08:*:*`) and wireless/network dongles (`e0:*:*`, `02:*:*`) by default; `thunderbolt`/`thunderbolt_net` blacklisted.
 4. **Profile Variants (`overlay-amd64-titanium/profiles/`)**:
-   - **`profiles/base` (Default)**: Pure TPM 2.0 (`-tpm tpm2 -tpm_dynamic` + `0011-vboot-tpm2-uefi-nvread-authread.patch`, no `tpm_insecure_fallback`), screen locking enabled, hardened `crosvm` enabled.
+   - **`profiles/base` (Default)**: Pure TPM 2.0 (`-tpm tpm2 -tpm_dynamic` + `0011-vboot-tpm2-uefi-nvread-authread.patch` + `0012-libhwsec-tpm2-uefi-current-user-pcr11.patch`, no `tpm_insecure_fallback`), screen locking enabled, hardened `crosvm` enabled.
    - **`profiles/appliance`**: Inherits `profiles/base`, sets `-kvm_host -crosvm -vm_host -crosvm_strict_isolation -containers -crosvm-gpu -virtio_gpu`, and masks `crosvm`, `vm_host_tools`, `chunnel`, `seneschal`, and `termina-dlc` when Linux guest VMs are not required.
    - **`profiles/dev-autologin`**: Inherits `profiles/base` and enables `titaniumos_autologin` + `tpm_insecure_fallback` strictly for automated headless KVM/Hyper-V CI testing (`0008`).
 
@@ -48,6 +48,6 @@ TitaniumOS removes Google-coupled services, legacy 32-bit compatibility layers, 
 ## Preserved Security Invariants ("Do NOT Drop")
 
 - `CONFIG_USER_NS=y`, `CONFIG_SECCOMP=y`, `CONFIG_SECCOMP_FILTER=y`, and `minijail` (required by Chromium & daemon sandboxes)
-- Pure TPM 2.0 core stack (`trunksd`, `tpm_managerd`, `cryptohomed`, `chapsd`, `attestationd`) with `-tpm tpm2 -tpm_dynamic` + `0011` for hardware-sealed local accounts
+- Pure TPM 2.0 core stack (`trunksd`, `tpm_managerd`, `cryptohomed`, `chapsd`, `attestationd`) with `-tpm tpm2 -tpm_dynamic` + `0011` + `0012` for hardware-sealed local accounts
 - `update_engine` + `vboot_reference` + `dm-verity` (`dm_verity.error_behavior=eio`) for verified A/B Offutt updates
 - Chromium's native `PartitionAlloc` + `BackupRefPtr` (`MiraclePtr`)

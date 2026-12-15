@@ -1,6 +1,6 @@
 # Architecture Overview
 
-TitaniumOS extends ChromiumOS (`amd64-generic`) through an isolated Portage board overlay (`overlay-amd64-titanium`), Linux 6.6 LTS kernel hardening and hardware enablement fragments, Vanadium-aligned Chromium GN build flags, and an ordered 11-patch upstream series (`patches/chromiumos/SERIES`).
+TitaniumOS extends ChromiumOS (`amd64-generic`) through an isolated Portage board overlay (`overlay-amd64-titanium`), Linux 6.6 LTS kernel hardening and hardware enablement fragments, Vanadium-aligned Chromium GN build flags, and an ordered 12-patch upstream series (`patches/chromiumos/SERIES`).
 
 ## Five-Stage Verified Boot & Isolation Chain
 
@@ -43,7 +43,7 @@ flowchart LR
 
 ### Three Board Profiles (`overlay-amd64-titanium/profiles/`)
 
-1. **`profiles/base` (Production Default):** Enforces pure TPM 2.0 (`-tpm tpm2 -tpm_dynamic` for `vboot_reference` and `libhwsec-foundation` paired with `0011-vboot-tpm2-uefi-nvread-authread.patch`, zero `tpm_insecure_fallback`), screen locking (`AllowScreenLock: true`, `ChromeOsLockOnIdleSuspend: true`), and Tier 1/Tier 2 exclusions.
+1. **`profiles/base` (Production Default):** Enforces pure TPM 2.0 (`-tpm tpm2 -tpm_dynamic` for `vboot_reference` and `libhwsec-foundation` paired with `0011-vboot-tpm2-uefi-nvread-authread.patch` and `0012-libhwsec-tpm2-uefi-current-user-pcr11.patch`, zero `tpm_insecure_fallback`), screen locking (`AllowScreenLock: true`, `ChromeOsLockOnIdleSuspend: true`), and Tier 1/Tier 2 exclusions.
 2. **`profiles/appliance` (Browser-Appliance):** Inherits `profiles/base`, sets `-kvm_host -crosvm -vm_host -crosvm_strict_isolation -containers -crosvm-gpu -virtio_gpu`, and masks `crosvm`, `vm_host_tools`, `chunnel`, `seneschal`, and `termina-dlc` while keeping host `nftables` and MAC randomization.
 3. **`profiles/dev-autologin` (Headless CI/VM Only):** Inherits `profiles/base` and sets `USE="titaniumos_autologin tpm_insecure_fallback"` exclusively for automated headless KVM/Hyper-V CI verification (`0008-titaniumos-autologin-session.patch`). Never use for production hardware releases.
 

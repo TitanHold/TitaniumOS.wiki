@@ -1,7 +1,7 @@
 # Titanium RoT Boot Protocol & Host Interface
 
 > [!NOTE]
-> Part of the planned **[Titanium RoT](Titanium-RoT)** hardware companion (`TitanHold/titanium-rot`). Website reference: [titaniumos.org/rot.html](https://titaniumos.org/rot.html#state-machine).
+> Part of the planned **[Titanium RoT](Titanium-RoT)** hardware companion (`TitanHold/titanium-rot`). Website reference: [titaniumos.org/rot#state-machine](https://titaniumos.org/rot#state-machine).
 
 To defeat Time-of-Check to Time-of-Use (TOCTOU) attacks and avoid electrical contention on shared SPI flash traces, Titanium RoT enforces a deterministic hardware power-on state machine and exposes a sandboxed Composite USB Gadget to the host OS.
 

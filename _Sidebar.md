@@ -28,8 +28,11 @@
 - [Titanium RoT Boot Protocol](Titanium-RoT-Boot-Protocol)
 
 #### Ecosystem Links
+- [TitanHold — titanhold.ca](https://titanhold.ca)
 - [Website — titaniumos.org](https://titaniumos.org)
-- [Titanium RoT Spec — titaniumos.org/rot.html](https://titaniumos.org/rot.html)
+- [Titanium RoT Spec — titaniumos.org/rot](https://titaniumos.org/rot)
+- [Offutt Update Server — offutt.ca](https://offutt.ca)
 - [Offutt Update Server Wiki](https://github.com/TitanHold/Offutt/wiki)
 - [TitaniumOS Repository](https://github.com/TitanHold/TitaniumOS)
 - [Offutt Repository](https://github.com/TitanHold/Offutt)
+- [Security Policy](https://github.com/TitanHold/TitaniumOS/blob/main/SECURITY.md)

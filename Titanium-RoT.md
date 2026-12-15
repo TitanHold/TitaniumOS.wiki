@@ -1,7 +1,7 @@
 # Titanium RoT (Future Hardware Project)
 
 > [!NOTE]
-> **Status: Planned / Architectural Specification** · **Target Repository:** `TitanHold/titanium-rot` (Open-Source Hardware & `no_std` Rust Firmware) · **Website Spec:** [titaniumos.org/rot.html](https://titaniumos.org/rot.html)
+> **Status: Planned / Architectural Specification** · **Target Repository:** `TitanHold/titanium-rot` (Open-Source Hardware & `no_std` Rust Firmware) · **Website Spec:** [titaniumos.org/rot](https://titaniumos.org/rot)
 
 **Titanium RoT** is a planned external, non-invasive **Platform Root of Trust (PRoT) and Out-of-Band (OOB) Bridge** designed for generic and legacy `x86_64` workstations. Built around an **STM32H723ZGT6** microcontroller running bare-metal Rust (`no_std`), it orchestrates two modular, off-the-shelf hardware trust anchors—a **discrete SPI TPM 2.0 module** and a **USB Hardware Security Module (HSM)**—while physically gating the host motherboard's **SPI BIOS flash** and **`RST#` reset line** before x86 code execution begins.
 

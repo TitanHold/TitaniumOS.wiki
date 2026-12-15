@@ -5,7 +5,7 @@ Before flashing or booting any TitaniumOS disk image, VHDX archive, or OTA paylo
 ## 1. Hardware Checklist (`amd64-generic`)
 
 - `x86_64-v2+` processor with Intel VT-d or AMD-Vi IOMMU
-- Discrete or firmware TPM 2.0 (production `profiles/base` enforces pure TPM 2.0 `-tpm tpm2 -tpm_dynamic` paired with `0011-vboot-tpm2-uefi-nvread-authread.patch` for UEFI/OVMF/Hyper-V `TPMA_NV_AUTHREAD` NV spaces)
+- Discrete or firmware TPM 2.0 (production `profiles/base` enforces pure TPM 2.0 `-tpm tpm2 -tpm_dynamic` paired with `0011-vboot-tpm2-uefi-nvread-authread.patch` for UEFI/OVMF/Hyper-V `TPMA_NV_AUTHREAD` NV spaces and `0012-libhwsec-tpm2-uefi-current-user-pcr11.patch` for PCR 11 user-session sealing)
 - UEFI firmware supporting custom Secure Boot `PK` / `KEK` / `db` key enrollment
 - 16 GB+ USB installer drive and `>= 32 GB` internal NVMe/SSD (A/B dual-slot root + kernel + encrypted stateful partition)
 
@@ -23,19 +23,22 @@ ssh-keygen -Y verify \
   -s ./titaniumos-2026.12.08.1-amd64-titanium.bin.sig \
   < ./titaniumos-2026.12.08.1-amd64-titanium.bin
 
-# 3. Fetch signed Offutt catalog and verify hybrid Ed25519 + ML-DSA-87 signatures & expiration
-curl -fsSLO https://offutt.ca/api/v1/catalog.json
+# 3. Fetch signed Offutt catalog from your self-hosted Offutt instance and verify hybrid Ed25519 + ML-DSA-87 signatures & expiration
+#    (Note: During Alpha, offutt.ca hosts static project documentation only; public OTA service launches in Q1 2027 Beta.)
+curl -fsSLO https://<your-offutt-host>/api/v1/catalog.json
 offutt-ctl verify-catalog \
   --catalog ./catalog.json \
   --pubkey ./offutt-ed25519.pub \
   --mldsa87-pubkey ./offutt-mldsa87.pub
 
-# 4. Verify SHA-512, RSA-4096 metadata signature, and hybrid Ed25519 + ML-DSA-87 payload bindings
+# 4. Verify SHA-512, RSA-4096 metadata signature, and v2 bound hybrid Ed25519 + ML-DSA-87 payload signatures
 offutt-ctl verify-payload \
   --file ./titaniumos-2026.12.08.1-full.bin \
   --rsa-pubkey ./update-payload-key.pub.pem \
   --ed25519-pubkey ./offutt-ed25519.pub \
   --mldsa87-pubkey ./offutt-mldsa87.pub \
+  --channel stable \
+  --version 2026.12.08.1 \
   --metadata-size <METADATA_SIZE_FROM_CATALOG> \
   --metadata-sig <METADATA_SIGNATURE_RSA> \
   --payload-sig <PAYLOAD_SIGNATURE_ED25519> \
