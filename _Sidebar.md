@@ -6,6 +6,7 @@
 - [Architecture Overview](Architecture-Overview)
 - [Threat Model](Threat-Model)
 - [GrapheneOS Parity Matrix](GrapheneOS-Parity-Matrix)
+- [Enterprise Identity & Management (Planned)](Enterprise-Identity-and-Management)
 
 #### Four Hardening Pillars
 - [De-Googling & Offline Accounts](De-Googling-and-Offline-Accounts)

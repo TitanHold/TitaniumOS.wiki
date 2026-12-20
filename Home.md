@@ -46,6 +46,7 @@ flowchart LR
 1. **[Architecture Overview](Architecture-Overview)** — Verified Boot chain, Portage overlay graph, `base`/`appliance`/`dev-autologin` profiles, `WS-2.5` bare-metal hardware parity, and dual-allocator design (`hardened_malloc` + PartitionAlloc MiraclePtr).
 2. **[Threat Model](Threat-Model)** — Protected assets, adversary capabilities, hardware root-of-trust boundaries on `amd64-generic`, and non-goals.
 3. **[GrapheneOS Parity Matrix](GrapheneOS-Parity-Matrix)** — Side-by-side mapping of GrapheneOS protections to concrete TitaniumOS overlays, configs, and 12-patch `SERIES`.
+4. **[Enterprise Identity & Management (Planned)](Enterprise-Identity-and-Management)** — Local TPM 2.0 user provisioning (`profiles/base`), opt-in Cloudflare Access / Synology DSM 7.2+ / Windows Server AD DS identity (`OIDC`, pure-Rust `LDAPS 636`, `AD CS`, `NPS`), `RFC 5424` TLS `6514` & Windows Event Log telemetry, local Offutt mirror (`Web Station` / `IIS + DFSR`), and offline PQC-signed policies & bounded actions.
 
 ### The Four Hardening Pillars & PQC
 4. **[De-Googling & Offline Accounts](De-Googling-and-Offline-Accounts)** — Stripping Gaia OAuth (`0001`), `metrics_daemon`/`crash-reporter` (`0003`), `featured` daemon (`libfeatures.so`), `cups` (`libcups.so.2` stub), branding/DuckDuckGo start page (`titaniumos-branding`), and Offutt pinning (`/etc/titaniumos/update_engine.conf`).
